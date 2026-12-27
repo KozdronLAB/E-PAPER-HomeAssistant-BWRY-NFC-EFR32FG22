@@ -19,7 +19,7 @@ połączone radiowo z Home Assistant przez sterownik ESP32-C6.
 ## Dla zaawansowanych
 
 Wyświetlacz pracuje na mikrokontrolerze **Silicon Labs EFR32FG22** (ARM Cortex-M33, radio 2,4 GHz). Urządzenia
-wysyłamy z oprogramowaniem BWRY, ale przez pady **SWD** można wgrać dowolny własny firmware. Opis padów
+wysyłamy z oprogramowaniem BWRY, ale przez pady **SWD** można wgrać swój firmware. Opis padów
 i procedury pojawi się w wydaniu v1.0.0.
 
 ## Kontakt i zakup
