@@ -2,7 +2,7 @@
 
 **Małe, kolorowe ekrany e-paper na baterie, które pokazują to, co chcesz z Home Assistant.** Tekst, mini-dashboard
 albo grafika w 4 kolorach (czarny, biały, czerwony, żółty), diody LED do powiadomień i NFC do przyłożenia telefonu.
-Zestaw z zaprogramowanym sterownikiem ESP32-C6 działa po wyjęciu z pudełka.
+Zestaw z zaprogramowanym sterownikiem ESP32-C6 działa po dodaniu integracji do HA.
 
 *English version: [English summary](#english-summary).*
 
