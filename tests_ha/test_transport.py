@@ -8,8 +8,8 @@ EUI = "28dba7fffefc9366"
 
 
 async def test_two_controllers_do_not_mix(hass: HomeAssistant, make_controller, add_entry) -> None:
-    a = make_controller("sterownik-a", "02:00:00:b2:22:0a")
-    b = make_controller("sterownik-b", "02:00:00:b2:22:0b")
+    a = make_controller("koordynator-a", "02:00:00:b2:22:0a")
+    b = make_controller("koordynator-b", "02:00:00:b2:22:0b")
     a.fake.handle("adopt", {"eui": EUI})
     a.fake.table[EUI]["batt_mv"] = "2900"
     ea, eb = await add_entry(a), await add_entry(b)
@@ -32,7 +32,7 @@ async def test_two_controllers_do_not_mix(hass: HomeAssistant, make_controller, 
 
 async def test_renamed_esphome_device(hass: HomeAssistant, controller, entry) -> None:
     coord = entry.runtime_data
-    assert coord.transport.prefix == "sterownik_bwry22"
+    assert coord.transport.prefix == "koordynator_bwry22"
     controller.fake.handle("adopt", {"eui": EUI})
     controller.set_available(False)
     controller.rename("kuchnia-most")

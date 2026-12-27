@@ -12,7 +12,7 @@ DOMAIN: Final = "bwry22"
 ESPHOME_DOMAIN: Final = "esphome"
 MANUFACTURER: Final = "KozdronLAB"
 MODEL_NODE: Final = "Wyświetlacz e-paper"
-MODEL_CONTROLLER: Final = "Sterownik BWRY 2.2 HA (most)"
+MODEL_CONTROLLER: Final = "Koordynator BWRY 2.2 HA (most)"
 
 CONF_ESPHOME_ENTRY: Final = "esphome_entry_id"
 CONF_EUI: Final = "eui"

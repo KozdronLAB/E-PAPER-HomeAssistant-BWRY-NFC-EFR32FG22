@@ -104,7 +104,7 @@ class ServiceTransport:
             self.connected = up
             if up:
                 self._device_id = None  # re-read after (re)connection
-            _LOGGER.debug("controller %s %s", self.esphome_entry_id, "connected" if up else "disconnected")
+            _LOGGER.debug("coordinator %s %s", self.esphome_entry_id, "connected" if up else "disconnected")
             self._on_conn(up)
 
     @callback

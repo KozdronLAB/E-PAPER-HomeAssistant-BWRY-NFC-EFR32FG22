@@ -248,7 +248,7 @@ class BridgeCoordinator:
     def _on_sync_timeout(self, _now: Any) -> None:
         self._sync_timer = None
         self.sync_timeouts += 1
-        _LOGGER.warning("no sync_done within %s s from controller %s", SYNC_TIMEOUT, self.entry.title)
+        _LOGGER.warning("no sync_done within %s s from coordinator %s", SYNC_TIMEOUT, self.entry.title)
         if self.connected and not self.incompatible:
             # connected, actions accepted, but no events arrive (e.g. "allow service calls"/events not delivered)
             ir.async_create_issue(self.hass, DOMAIN, ISSUE_NO_EVENTS.format(self.entry.entry_id), is_fixable=False,
@@ -428,7 +428,7 @@ class BridgeCoordinator:
             _LOGGER.warning("%s %s: no confirmation within %s s", action, waiter.eui, CALL_TIMEOUT)
             raise BridgeError(ERR_NO_RESPONSE, action) from err
         except BridgeError as err:
-            _LOGGER.warning("%s %s rejected by the controller: %s", action, waiter.eui, err.reason)
+            _LOGGER.warning("%s %s rejected by the coordinator: %s", action, waiter.eui, err.reason)
             raise
         finally:
             self._waiters.remove(waiter)
@@ -538,7 +538,7 @@ class BridgeCoordinator:
     def _set_incompatible(self, bad: bool, proto: str = "") -> None:
         issue = ISSUE_INCOMPATIBLE.format(self.entry.entry_id)
         if bad and not self.incompatible:
-            _LOGGER.warning("controller %s speaks proto %s, this integration proto %s", self.entry.title, proto,
+            _LOGGER.warning("coordinator %s speaks proto %s, this integration proto %s", self.entry.title, proto,
                             PROTO)
             self.incompatible = True
             self._cancel_sync_timer()

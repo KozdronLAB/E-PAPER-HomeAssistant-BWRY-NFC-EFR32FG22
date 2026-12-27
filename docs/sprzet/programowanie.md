@@ -1,6 +1,6 @@
 # Programowanie wyświetlacza e-paper (SWD) – dla zaawansowanych
 
-Wyświetlacz e-paper BWRY 2.2 HA przychodzi z wgranym firmware'em BWRY i działa od razu z zestawem (sterownik
+Wyświetlacz e-paper BWRY 2.2 HA przychodzi z wgranym firmware'em BWRY i działa od razu z zestawem (koordynator
 ESP32-C6). Ten dokument jest dla osób, które chcą **zrobić kopię**, **wgrać własny firmware** na układ Silicon Labs
 EFR32FG22 albo **wrócić do firmware'u BWRY**. Do zwykłego używania z Home Assistant nic z tego nie jest potrzebne –
 aktualizacje BWRY przychodzą przez radio. *English summary at the end.*
@@ -98,9 +98,9 @@ narzędzia na pyOCD):
 - **pyOCD** z pakietem urządzenia Silicon Labs (CMSIS-Pack z algorytmem flash): `pyocd pack install efr32fg22`, potem
   `pyocd flash -t <cel z pakietu> moj_firmware.hex`. Ogólny cel `cortex_m` **czyta** pamięć, ale **nie programuje**
   flasha (brak algorytmu flash).
-- **OpenOCD**, **J-Link Commander** i inne programatory SWD – jeśli Twoja wersja ma sterownik flash dla EFR32 serii 2.
+- **OpenOCD**, **J-Link Commander** i inne programatory SWD – jeśli Twoja wersja ma koordynator flash dla EFR32 serii 2.
 
-Po wgraniu własnego firmware'u wyświetlacz nie zgłosi się do sterownika BWRY (to oczekiwane).
+Po wgraniu własnego firmware'u wyświetlacz nie zgłosi się do koordynatora BWRY (to oczekiwane).
 
 ## Krok 3. Powrót do firmware'u BWRY (obraz fabryczny)
 
@@ -117,7 +117,7 @@ Po wgraniu własnego firmware'u wyświetlacz nie zgłosi się do sterownika BWRY
    `pyocd flash -t <cel z pakietu> --base-address 0 factory_node_app_vXXXX.bin`.
    Możesz też wgrać z powrotem własną kopię `flash_<EUI>.bin` z kroku 1 (też pod adres 0).
 3. Odłącz sondę, włóż baterie. Wyświetlacz mrugnie na zielono przy pierwszym zgłoszeniu; w Home Assistant włącz
-   *Pairing mode* na sterowniku → pojawi się „Wykryto wyświetlacz e-paper” → **Dodaj**.
+   *Pairing mode* na koordynatorze → pojawi się „Wykryto wyświetlacz e-paper” → **Dodaj**.
 
 Obraz fabryczny ma wbudowany klucz publiczny BWRY, więc po powrocie wyświetlacz znów przyjmuje aktualizacje radiowe.
 

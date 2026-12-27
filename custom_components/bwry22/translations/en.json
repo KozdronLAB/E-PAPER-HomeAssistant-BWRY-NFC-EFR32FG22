@@ -3,49 +3,49 @@
     "flow_title": "E-paper display {eui}",
     "step": {
       "user": {
-        "title": "BWRY 2.2 HA controller",
-        "description": "Choose the ESPHome device of the controller in bridge mode (`mode: bridge`). A controller in slot mode has to be migrated first: {migration_url}",
+        "title": "BWRY 2.2 HA coordinator",
+        "description": "Choose the ESPHome device of the coordinator in bridge mode (`mode: bridge`). A coordinator in slot mode has to be migrated first: {migration_url}",
         "data": {
           "esphome_entry_id": "ESPHome device"
         },
         "data_description": {
-          "esphome_entry_id": "The controller must be online and expose the bwry22 bridge actions."
+          "esphome_entry_id": "The coordinator must be online and expose the bwry22 bridge actions."
         }
       },
       "confirm": {
         "title": "Discovered e-paper display {eui}",
-        "description": "The controller in pairing mode heard display {eui} (signal {rssi} dBm, firmware {fw}). Add it?",
+        "description": "The coordinator in pairing mode heard display {eui} (signal {rssi} dBm, firmware {fw}). Add it?",
         "data": {
           "name": "Name"
         }
       },
       "slot_export": {
-        "title": "Controller in slot mode - save settings for the migration",
-        "description": "This controller still runs the slot-mode YAML. Submit to save the settings of its slots (names, text lines, accent, interval, NFC, taps, automatic update) in Home Assistant. Then switch the controller YAML to `mode: bridge` and install it; the displays keep their pairing and get the saved settings. Guide: {migration_url}"
+        "title": "Coordinator in slot mode - save settings for the migration",
+        "description": "This coordinator still runs the slot-mode YAML. Submit to save the settings of its slots (names, text lines, accent, interval, NFC, taps, automatic update) in Home Assistant. Then switch the coordinator YAML to `mode: bridge` and install it; the displays keep their pairing and get the saved settings. Guide: {migration_url}"
       }
     },
     "create_entry": {
-      "slot_export_saved": "Saved the settings of {count} slots. Now switch the controller YAML to `mode: bridge` and install it (ESPHome Device Builder). The integration takes over the displays automatically once the controller is back. Guide: {migration_url}"
+      "slot_export_saved": "Saved the settings of {count} slots. Now switch the coordinator YAML to `mode: bridge` and install it (ESPHome Device Builder). The integration takes over the displays automatically once the coordinator is back. Guide: {migration_url}"
     },
     "error": {
-      "not_connected": "The controller is not connected to Home Assistant (check the ESPHome device).",
-      "no_response": "The controller did not answer within 10 s (check the ESPHome actions and events).",
-      "table_full": "The controller table is full.",
-      "budget": "The controller has no memory left for another display.",
+      "not_connected": "The coordinator is not connected to Home Assistant (check the ESPHome device).",
+      "no_response": "The coordinator did not answer within 10 s (check the ESPHome actions and events).",
+      "table_full": "The coordinator table is full.",
+      "budget": "The coordinator has no memory left for another display.",
       "bad_eui": "Invalid EUI.",
       "unknown": "Unexpected error."
     },
     "abort": {
-      "already_configured": "This controller is already configured.",
+      "already_configured": "This coordinator is already configured.",
       "already_in_progress": "This display is already being added.",
-      "no_esphome": "No ESPHome device found. Add the controller in the ESPHome integration first.",
-      "not_bridge": "The controller is not in bridge mode. Migration guide: {migration_url}",
-      "slot_export_saved": "Saved the settings of {count} slots. Now switch the controller YAML to `mode: bridge` and install it. Guide: {migration_url}",
-      "reconfigure_successful": "The controller has been reconfigured.",
-      "wrong_controller": "This is a different controller than the one of this entry.",
+      "no_esphome": "No ESPHome device found. Add the coordinator in the ESPHome integration first.",
+      "not_bridge": "The coordinator is not in bridge mode. Migration guide: {migration_url}",
+      "slot_export_saved": "Saved the settings of {count} slots. Now switch the coordinator YAML to `mode: bridge` and install it. Guide: {migration_url}",
+      "reconfigure_successful": "The coordinator has been reconfigured.",
+      "wrong_controller": "This is a different coordinator than the one of this entry.",
       "display_added": "Display {name} has been added.",
-      "table_full": "The controller table is full - the display was not added. Remove an unused display first.",
-      "controller_gone": "The controller of this display is no longer configured."
+      "table_full": "The coordinator table is full - the display was not added. Remove an unused display first.",
+      "controller_gone": "The coordinator of this display is no longer configured."
     }
   },
   "options": {
@@ -61,10 +61,10 @@
     },
     "error": {
       "bad_eui": "The EUI must have 16 hexadecimal digits.",
-      "not_connected": "The controller is not connected to Home Assistant.",
-      "no_response": "The controller did not answer within 10 s.",
-      "table_full": "The controller table is full.",
-      "budget": "The controller has no memory left for another display.",
+      "not_connected": "The coordinator is not connected to Home Assistant.",
+      "no_response": "The coordinator did not answer within 10 s.",
+      "table_full": "The coordinator table is full.",
+      "budget": "The coordinator has no memory left for another display.",
       "unknown": "Unexpected error."
     }
   },
@@ -255,40 +255,40 @@
   },
   "issues": {
     "table_full": {
-      "title": "Controller table full",
-      "description": "The controller already has {max_nodes} displays. Remove an unused display to add a new one."
+      "title": "Coordinator table full",
+      "description": "The coordinator already has {max_nodes} displays. Remove an unused display to add a new one."
     },
     "incompatible_proto": {
-      "title": "Incompatible controller version",
-      "description": "The controller speaks bridge contract version {proto}, this integration supports version {supported}. Update the integration (or the controller YAML) so both match; no commands are sent until then."
+      "title": "Incompatible coordinator version",
+      "description": "The coordinator speaks bridge contract version {proto}, this integration supports version {supported}. Update the integration (or the coordinator YAML) so both match; no commands are sent until then."
     },
     "no_events": {
-      "title": "No events from controller {name}",
-      "description": "Controller {name} is connected, but it did not answer the synchronisation within {seconds} s. In Settings → Devices & services → ESPHome → the controller → Configure, enable \"Allow the device to perform Home Assistant actions\", check that the controller YAML is in bridge mode (`mode: bridge`) and look at the ESPHome logs. The problem disappears after the next successful synchronisation."
+      "title": "No events from coordinator {name}",
+      "description": "Coordinator {name} is connected, but it did not answer the synchronisation within {seconds} s. In Settings → Devices & services → ESPHome → the coordinator → Configure, enable \"Allow the device to perform Home Assistant actions\", check that the coordinator YAML is in bridge mode (`mode: bridge`) and look at the ESPHome logs. The problem disappears after the next successful synchronisation."
     },
     "controller_offline": {
-      "title": "Controller {name} offline",
-      "description": "Controller {name} has not been connected to Home Assistant for more than {minutes} minutes. Check its power supply and Wi-Fi (ESPHome device status). The displays keep their last picture; the problem disappears when the controller is back."
+      "title": "Coordinator {name} offline",
+      "description": "Coordinator {name} has not been connected to Home Assistant for more than {minutes} minutes. Check its power supply and Wi-Fi (ESPHome device status). The displays keep their last picture; the problem disappears when the coordinator is back."
     },
     "controller_not_bridge": {
-      "title": "Controller {name} is not in bridge mode",
-      "description": "Controller {name} is online but has no bridge actions for more than {minutes} minutes - its YAML is still in slot mode. Switch the YAML to `mode: bridge` and install it (migration guide: {migration_url}). The problem disappears after the first synchronisation."
+      "title": "Coordinator {name} is not in bridge mode",
+      "description": "Coordinator {name} is online but has no bridge actions for more than {minutes} minutes - its YAML is still in slot mode. Switch the YAML to `mode: bridge` and install it (migration guide: {migration_url}). The problem disappears after the first synchronisation."
     },
     "orphan_device": {
-      "title": "Display {name} is missing in the controller",
+      "title": "Display {name} is missing in the coordinator",
       "fix_flow": {
         "step": {
           "init": {
-            "title": "Display {eui} is missing in the controller",
-            "description": "Display {eui} exists in Home Assistant but not in the controller table (e.g. the controller memory was erased). Choose what to do.",
+            "title": "Display {eui} is missing in the coordinator",
+            "description": "Display {eui} exists in Home Assistant but not in the coordinator table (e.g. the coordinator memory was erased). Choose what to do.",
             "menu_options": {
-              "readd": "Add it to the controller again",
+              "readd": "Add it to the coordinator again",
               "remove": "Remove the device from Home Assistant"
             }
           },
           "readd": {
             "title": "Add display {eui} again",
-            "description": "The display is added to the controller table again with its settings from Home Assistant. It shows up after its next check-in."
+            "description": "The display is added to the coordinator table again with its settings from Home Assistant. It shows up after its next check-in."
           },
           "remove": {
             "title": "Remove display {eui}",
@@ -296,10 +296,10 @@
           }
         },
         "error": {
-          "not_connected": "The controller is not connected to Home Assistant.",
-          "no_response": "The controller did not answer within 10 s.",
-          "table_full": "The controller table is full.",
-          "budget": "The controller has no memory left for another display.",
+          "not_connected": "The coordinator is not connected to Home Assistant.",
+          "no_response": "The coordinator did not answer within 10 s.",
+          "table_full": "The coordinator table is full.",
+          "budget": "The coordinator has no memory left for another display.",
           "unknown": "Unexpected error."
         }
       }
@@ -307,13 +307,13 @@
   },
   "exceptions": {
     "bridge_error": {
-      "message": "The controller rejected {cmd}: {reason}"
+      "message": "The coordinator rejected {cmd}: {reason}"
     },
     "remove_failed": {
-      "message": "The display could not be removed from the controller ({reason})."
+      "message": "The display could not be removed from the coordinator ({reason})."
     },
     "esphome_entry_missing": {
-      "message": "The ESPHome entry of the controller no longer exists."
+      "message": "The ESPHome entry of the coordinator no longer exists."
     }
   },
   "device_automation": {

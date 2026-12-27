@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Task 7.1: Repairs - each issue appears on its cause and disappears by itself (requirement "Repairs sterownika")."""
+"""Task 7.1: Repairs - each issue appears on its cause and disappears by itself (requirement "Repairs koordynatora")."""
 from __future__ import annotations
 
 from datetime import timedelta

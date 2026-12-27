@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# BWRY 2.2 HA controller ("sterownik", ESP32-C6) - FACTORY configuration, bridge mode, no secrets.
+# BWRY 2.2 HA coordinator ("koordynator", ESP32-C6) - FACTORY configuration, bridge mode, no secrets.
 #
 # Source of the released *.factory.bin and the package adopted in ESPHome Device Builder (dashboard_import):
 # - Wi-Fi from the user: Improv over USB serial (e.g. web.esphome.io / ESPHome Web) or the access point
@@ -13,8 +13,8 @@
 # Home Assistant: add the ESPHome device, enable "Allow the device to perform Home Assistant actions", then add the
 # integration "BWRY 2.2 HA" (HA Marketplace). Contract: proto 1 (docs in the repository).
 substitutions:
-  name: sterownik-bwry22
-  friendly_name: Sterownik BWRY 2.2 HA
+  name: koordynator-bwry22
+  friendly_name: Koordynator BWRY 2.2 HA
   # component source: the release tag of the public repository (a local directory path also works)
   bwry22_source: github://KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22@v1.0.0
 
@@ -22,9 +22,9 @@ esphome:
   name: ${name}
   friendly_name: ${friendly_name}
   name_add_mac_suffix: true
-  comment: "BWRY 2.2 HA controller in bridge mode (IEEE 802.15.4 ch 25, PAN 0x4B4C)"
+  comment: "BWRY 2.2 HA coordinator in bridge mode (IEEE 802.15.4 ch 25, PAN 0x4B4C)"
   project:
-    name: kozdronlab.bwry22-sterownik
+    name: kozdronlab.bwry22-koordynator
     version: "1.0.0"
 
 esp32:
@@ -57,7 +57,7 @@ captive_portal:
 improv_serial:
 
 dashboard_import:
-  package_import_url: github://KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22/controller/esphome/sterownik-bwry22-fabryczny.yaml@v1.0.0
+  package_import_url: github://KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22/controller/esphome/koordynator-bwry22-fabryczny.yaml@v1.0.0
   import_full_config: false
 
 bwry22:

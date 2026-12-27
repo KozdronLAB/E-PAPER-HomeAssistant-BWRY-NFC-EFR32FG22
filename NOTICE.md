@@ -82,7 +82,7 @@ Własny kod (KozdronLAB): `main.c`, `startup.c` (tablica wektorów wg numerów I
 sen EM2 wg dokumentacji API RAIL (`rail.h`, grupa Sleep: `RAIL_ConfigSleepAlt`/`RAIL_Sleep`/`RAIL_Wake`, Zlib).
 Sprawdzono SPDX nowych plików (`em_iadc.c/.h`, `em_burtc.c/.h`, `sl_power_manager_hal_s2.c`): Zlib.
 `firmware/node_image` (Etap 3) = `node_checkin` (te same pliki SDK, żadnego nowego pliku SDK) + własne `kzl_proto.c/.h`
-(pakowanie ramek KZL, CRC-32 IEEE z własną tablicą 4-bitową, automat transferu bloków) + sterownik panelu przeniesiony
+(pakowanie ramek KZL, CRC-32 IEEE z własną tablicą 4-bitową, automat transferu bloków) + kod obsługi panelu przeniesiony
 z `firmware/app` (sekwencja rejestrów COG = interfejs PDI, nota BSD-2 powyżej; opóźnienia przepisane na SysTick).
 `tools/proto_sim.py` – własny test hosta (kompiluje `kzl_proto.c` zwykłym `cc`, używa tylko biblioteki standardowej
 Pythona). Nie użyto kodu OpenEPaperLink.
@@ -123,7 +123,7 @@ na komputerze deweloperskim – nie trafia do produktu.
 
 ## Czcionka Roboto w integracji HA (`custom_components/bwry22/fonts/`)
 
-`Roboto-Bold.ttf` i `Roboto-Medium.ttf` (Roboto 3.015, Google Fonts – te same kroje, które YAML sterownika pobiera
+`Roboto-Bold.ttf` i `Roboto-Medium.ttf` (Roboto 3.015, Google Fonts – te same kroje, które YAML koordynatora pobiera
 przez `gfonts://Roboto@700` / `@500`) są dołączone do integracji dla układu „Tekst” renderowanego w HA. Licencja:
 **SIL Open Font License 1.1** (pełny tekst z informacją o prawach autorskich: `custom_components/bwry22/fonts/OFL.txt`),
 Copyright 2011 The Roboto Project Authors. Pliki bez zmian.

@@ -26,7 +26,7 @@ async def test_state_after_sync_done(hass: HomeAssistant, make_controller, add_e
     # only what the ESPHome device of the controller does not show natively (public-release-sales 1.4)
     reg = er.async_get(hass)
     dev = dr.async_get(hass).async_get_device_by_identifier(("bwry22", f"controller_{MAC}"), ctrl_entry.entry_id)
-    assert dev.via_device_id == ctrl.device_id and dev.name == "sterownik-bwry22"
+    assert dev.via_device_id == ctrl.device_id and dev.name == "koordynator-bwry22"
     ours = {(e.domain, e.unique_id) for e in er.async_entries_for_device(reg, dev.id)}
     assert ours == {("sensor", f"{MAC}_max_displays"), ("sensor", f"{MAC}_buffers"),
                     ("binary_sensor", f"{MAC}_bridge_connection")}

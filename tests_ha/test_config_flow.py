@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Task 3.1: config flow - pick the controller's ESPHome entry (requirement "Konfiguracja przez wybór sterownika")."""
+"""Task 3.1: config flow - pick the controller's ESPHome entry (requirement "Konfiguracja przez wybór koordynatora")."""
 from __future__ import annotations
 
 from homeassistant.config_entries import SOURCE_USER
@@ -19,7 +19,7 @@ async def test_bridge_mode_creates_entry_and_syncs(hass: HomeAssistant, controll
     controller.fake.handle("adopt", {"eui": "28dba7fffefc9366"})
     res = await _pick(hass, controller)
     assert res["type"] is FlowResultType.CREATE_ENTRY
-    assert res["title"] == "sterownik-bwry22"
+    assert res["title"] == "koordynator-bwry22"
     assert res["data"] == {"esphome_entry_id": controller.entry.entry_id}
     await hass.async_block_till_done()
     entry = res["result"]

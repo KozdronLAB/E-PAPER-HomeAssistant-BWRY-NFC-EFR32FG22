@@ -81,7 +81,7 @@ class Controller:
 def make_controller(hass: HomeAssistant):
     """Factory: make_controller(name, mac, mode='bridge', **FakeBridge kwargs) -> Controller."""
 
-    def make(name: str = "sterownik-bwry22", mac: str = "02:00:00:b2:22:01", mode: str = "bridge",
+    def make(name: str = "koordynator-bwry22", mac: str = "02:00:00:b2:22:01", mode: str = "bridge",
              **kw) -> Controller:
         entry = MockConfigEntry(domain="esphome", title=name, unique_id=mac,
                                 data={"host": "127.0.0.1", "port": 6053}, options={"allow_service_calls": False})

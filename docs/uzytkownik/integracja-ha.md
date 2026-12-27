@@ -1,12 +1,12 @@
 # Integracja Home Assistant „BWRY 2.2 HA”
 
-Integracja `bwry22` obsługuje sterownik w **trybie mostu** (`mode: bridge`): wyświetlacze e-paper pojawiają się w HA
+Integracja `bwry22` obsługuje koordynator w **trybie mostu** (`mode: bridge`): wyświetlacze e-paper pojawiają się w HA
 dopiero po dodaniu (bez stałych, pustych slotów), każdy jako osobne urządzenie z własnymi encjami, a treść (tekst,
-dashboard, grafika) liczy Home Assistant. Sterownik tylko przekazuje ramki i polecenia przez radio.
+dashboard, grafika) liczy Home Assistant. Koordynator tylko przekazuje ramki i polecenia przez radio.
 
-Wymagania: Home Assistant **2026.11** lub nowszy, integracja ESPHome ze skonfigurowanym sterownikiem, YAML sterownika
-w trybie mostu (`controller/esphome/sterownik-bwry22-most.yaml`). Sterownik w trybie slotów (YAML
-`sterownik-bwry22.yaml`) najpierw migrujesz – opis w sekcji [Sterownik w trybie slotów](#sterownik-w-trybie-slotów).
+Wymagania: Home Assistant **2026.11** lub nowszy, integracja ESPHome ze skonfigurowanym koordynatorem, YAML koordynatora
+w trybie mostu (`controller/esphome/koordynator-bwry22-most.yaml`). Koordynator ze starszym YAML-em
+trybu slotów najpierw migrujesz – opis w sekcji [Koordynator w trybie slotów](#koordynator-w-trybie-slotów).
 
 ## Instalacja (Marketplace)
 
@@ -30,30 +30,30 @@ sam adres, kategoria **Integracja**), ale HACS odmówi instalacji na HA starszym
 Bez Marketplace/HACS: skopiuj katalog `custom_components/bwry22/` z wydania do `config/custom_components/` i uruchom
 HA ponownie (aktualizacje wtedy ręcznie).
 
-## Dodanie sterownika
+## Dodanie koordynatora
 
-1. Sterownik musi być dodany w integracji **ESPHome** (*Ustawienia → Urządzenia i usługi → ESPHome*). W opcjach
+1. Koordynator musi być dodany w integracji **ESPHome** (*Ustawienia → Urządzenia i usługi → ESPHome*). W opcjach
    urządzenia ESPHome (*Konfiguruj*) włącz **„Zezwól urządzeniu na wykonywanie akcji Home Assistant”** – bez tego
-   zdarzenia sterownika nie docierają do HA (Repairs zgłosi „Brak zdarzeń ze sterownika”).
+   zdarzenia koordynatora nie docierają do HA (Repairs zgłosi „Brak zdarzeń ze koordynatora”).
 2. *Ustawienia → Urządzenia i usługi → Dodaj integrację → BWRY 2.2 HA*.
-3. Wybierz urządzenie ESPHome sterownika → Zatwierdź. Powstaje urządzenie **sterownika** (pod urządzeniem ESPHome) i od
-   razu pierwsza synchronizacja: wyświetlacze, które sterownik ma już w tablicy, pojawiają się jako urządzenia.
+3. Wybierz urządzenie ESPHome koordynatora → Zatwierdź. Powstaje urządzenie **koordynatora** (pod urządzeniem ESPHome) i od
+   razu pierwsza synchronizacja: wyświetlacze, które koordynator ma już w tablicy, pojawiają się jako urządzenia.
 
 Komunikaty flow:
 
 | Komunikat | Co zrobić |
 |---|---|
-| „Sterownik nie jest połączony” | sterownik offline albo bez akcji `bwry22_*` – sprawdź urządzenie ESPHome |
-| „Sterownik nie jest w trybie mostu” | YAML w trybie slotów – patrz [migracja](#sterownik-w-trybie-slotów) |
-| „Ten sterownik jest już skonfigurowany” | jeden wpis na sterownik; dwa sterowniki = dwa wpisy, każdy ze swoimi wyświetlaczami |
+| „Koordynator nie jest połączony” | koordynator offline albo bez akcji `bwry22_*` – sprawdź urządzenie ESPHome |
+| „Koordynator nie jest w trybie mostu” | YAML w trybie slotów – patrz [migracja](#koordynator-w-trybie-slotów) |
+| „Ten koordynator jest już skonfigurowany” | jeden wpis na koordynator; dwa koordynatory = dwa wpisy, każdy ze swoimi wyświetlaczami |
 
-Zmiana urządzenia ESPHome tego samego sterownika (np. po ponownym dodaniu w ESPHome): wpis integracji → ⋮ →
+Zmiana urządzenia ESPHome tego samego koordynatora (np. po ponownym dodaniu w ESPHome): wpis integracji → ⋮ →
 **Skonfiguruj ponownie**.
 
 ## Dodanie wyświetlacza
 
-**Parowanie** (zalecane): na urządzeniu **ESPHome** sterownika (np. „sterownik-bwry22”, sekcja *Sterowanie*) włącz
-**Pairing mode** (tryb parowania, sam wyłącza się po 5 min; encje urządzenia ESPHome sterownika mają w v1.0 nazwy
+**Parowanie** (zalecane): na urządzeniu **ESPHome** koordynatora (np. „koordynator-bwry22”, sekcja *Sterowanie*) włącz
+**Pairing mode** (tryb parowania, sam wyłącza się po 5 min; encje urządzenia ESPHome koordynatora mają w v1.0 nazwy
 angielskie – Pairing mode, Nodes, Discovered nodes itd. – a encje integracji polskie) i włóż baterie do wyświetlacza (albo
 poczekaj na jego zgłoszenie). W *Ustawienia → Urządzenia i usługi* pojawi się powiadomienie **„Wykryto wyświetlacz
 e-paper <EUI>”** z sygnałem i wersją firmware'u → **Dodaj** → nadaj nazwę. Urządzenie i encje powstają dopiero po
@@ -65,7 +65,7 @@ opcjonalnie nazwę.
 Po dodaniu integracja włącza obrazy, ustawia zapisany interwał i wysyła pierwszą treść (tekst z nazwą). Wyświetlacz
 pokazuje ją po najbliższym zgłoszeniu (domyślnie co 60 s, odświeżenie ekranu ok. 20 s).
 
-**Usunięcie**: urządzenie wyświetlacza → ⋮ → **Usuń**. Integracja najpierw usuwa EUI z tablicy sterownika (sterownik
+**Usunięcie**: urządzenie wyświetlacza → ⋮ → **Usuń**. Integracja najpierw usuwa EUI z tablicy koordynatora (koordynator
 musi być połączony), potem urządzenie z HA. Wyświetlacz można później sparować ponownie.
 
 ## Treść ekranu
@@ -113,44 +113,44 @@ edytorze automatyzacji. Zdarzenie szyny `bwry22_event` (`type: nfc_tapped`, `dev
 
 ## Firmware wyświetlaczy
 
-Encja **Firmware** (aktualizacja) porównuje wersję wyświetlacza z wydaniem wbudowanym w sterownik (`node_firmware:` w
+Encja **Firmware** (aktualizacja) porównuje wersję wyświetlacza z wydaniem wbudowanym w koordynator (`node_firmware:` w
 YAML). **Zainstaluj** kolejkuje aktualizację; postęp widać w encji, wyświetlacz pobiera obraz przy kolejnych
-zgłoszeniach i potwierdza go po restarcie; nowy firmware, który się nie potwierdzi, wyświetlacz sam wycofuje (wraca do poprzedniej wersji). Błędy sterownika
+zgłoszeniach i potwierdza go po restarcie; nowy firmware, który się nie potwierdzi, wyświetlacz sam wycofuje (wraca do poprzedniej wersji). Błędy koordynatora
 (`fw_busy`, `fw_blocked`, `fw_current`…) widać w komunikacie akcji.
 
 ## Encje
 
-Nazwy `entity_id` poniżej dla sterownika „sterownik-bwry22” i wyświetlacza o domyślnej nazwie „E-paper FC9366” (po
+Nazwy `entity_id` poniżej dla koordynatora „koordynator-bwry22” i wyświetlacza o domyślnej nazwie „E-paper FC9366” (po
 zmianie nazwy urządzenia HA proponuje nowe `entity_id`). Kategoria: K = konfiguracja, D = diagnostyka; „wył.” =
 domyślnie wyłączona (włączasz w ustawieniach encji).
 
-### Sterownik
+### Koordynator
 
-Sterownik ma dwa urządzenia: **urządzenie ESPHome** (encje wbudowane w firmware sterownika – działają także bez
+Koordynator ma dwa urządzenia: **urządzenie ESPHome** (encje wbudowane w firmware koordynatora – działają także bez
 integracji) i pod nim **urządzenie integracji** (tylko to, czego ESPHome nie pokazuje). Integracja nie dubluje encji
 ESPHome; wersja 0.1.0 miała własne kopie (tryb parowania, wyświetlacze, tablica pełna, bufory zajęte, utracone
 zdarzenia, wydanie firmware'u) – 1.0.0 usuwa je z rejestru przy starcie, automatyzacje przepnij na encje ESPHome.
 
-Encje ESPHome (nazwy z YAML, `<sterownik>` = nazwa urządzenia ESPHome, np. `sterownik_bwry22`):
+Encje ESPHome (nazwy z YAML, `<koordynator>` = nazwa urządzenia ESPHome, np. `koordynator_bwry22`):
 
 | Encja | entity_id | Kat. | Opis |
 |---|---|---|---|
-| Pairing mode | `switch.<sterownik>_pairing_mode` | – | nowe wyświetlacze w zasięgu → powiadomienia „Wykryto” (wyłącza się po `pairing_timeout`) |
-| Nodes | `sensor.<sterownik>_nodes` | D | liczba wyświetlaczy w tablicy |
-| Discovered nodes | `sensor.<sterownik>_discovered_nodes` | D | wykryte, jeszcze niedodane |
-| Table full | `binary_sensor.<sterownik>_table_full` | D | problem: brak miejsca na kolejny wyświetlacz (też Repairs) |
-| Frame buffers used | `sensor.<sterownik>_frame_buffers_used` | D | zajęte bufory ramek |
-| Events dropped | `sensor.<sterownik>_events_dropped` | D | zdarzenia utracone od startu sterownika |
-| Node firmware release | `sensor.<sterownik>_node_firmware_release` | D | wersja wbudowanego `.bwfw` |
-| Heap free, Heap largest block, Table generation | `sensor.<sterownik>_heap_free` … | D | diagnostyka pamięci i tablicy |
+| Pairing mode | `switch.<koordynator>_pairing_mode` | – | nowe wyświetlacze w zasięgu → powiadomienia „Wykryto” (wyłącza się po `pairing_timeout`) |
+| Nodes | `sensor.<koordynator>_nodes` | D | liczba wyświetlaczy w tablicy |
+| Discovered nodes | `sensor.<koordynator>_discovered_nodes` | D | wykryte, jeszcze niedodane |
+| Table full | `binary_sensor.<koordynator>_table_full` | D | problem: brak miejsca na kolejny wyświetlacz (też Repairs) |
+| Frame buffers used | `sensor.<koordynator>_frame_buffers_used` | D | zajęte bufory ramek |
+| Events dropped | `sensor.<koordynator>_events_dropped` | D | zdarzenia utracone od startu koordynatora |
+| Node firmware release | `sensor.<koordynator>_node_firmware_release` | D | wersja wbudowanego `.bwfw` |
+| Heap free, Heap largest block, Table generation | `sensor.<koordynator>_heap_free` … | D | diagnostyka pamięci i tablicy |
 
-Encje integracji (urządzenie „sterownik-bwry22” pod urządzeniem ESPHome):
+Encje integracji (urządzenie „koordynator-bwry22” pod urządzeniem ESPHome):
 
 | Encja | entity_id | Kat. | Opis |
 |---|---|---|---|
-| Limit wyświetlaczy | `sensor.sterownik_bwry22_display_limit` | D | `max_nodes` z YAML |
-| Bufory ramek | `sensor.sterownik_bwry22_frame_buffers` | D | liczba buforów ramek w sterowniku |
-| Połączenie z mostem | `binary_sensor.sterownik_bwry22_bridge_connection` | D | sterownik połączony i zsynchronizowany |
+| Limit wyświetlaczy | `sensor.koordynator_bwry22_display_limit` | D | `max_nodes` z YAML |
+| Bufory ramek | `sensor.koordynator_bwry22_frame_buffers` | D | liczba buforów ramek w koordynatorze |
+| Połączenie z mostem | `binary_sensor.koordynator_bwry22_bridge_connection` | D | koordynator połączony i zsynchronizowany |
 
 ### Wyświetlacz
 
@@ -172,7 +172,7 @@ Encje integracji (urządzenie „sterownik-bwry22” pod urządzeniem ESPHome):
 | Bateria | `sensor.e_paper_fc9366_battery` | – | % (3,0 V = 100 %, 2,4 V = 0 %) |
 | Temperatura | `sensor.e_paper_fc9366_temperature` | – | czujnik w MCU (orientacyjny) |
 | Napięcie baterii | `sensor.e_paper_fc9366_battery_voltage` | D | V |
-| Siła sygnału | `sensor.e_paper_fc9366_signal_strength` | D | dBm u sterownika |
+| Siła sygnału | `sensor.e_paper_fc9366_signal_strength` | D | dBm u koordynatora |
 | Ostatni kontakt | `sensor.e_paper_fc9366_last_contact` | D | znacznik czasu ostatniego zgłoszenia |
 | Połączenie | `binary_sensor.e_paper_fc9366_connection` | D | rozłączony po 2,5 interwału (min. 3 min) bez zgłoszenia |
 | Check-iny | `sensor.e_paper_fc9366_check_ins` | D, wył. | licznik od startu HA |
@@ -191,21 +191,21 @@ Integracja zgłasza w *Ustawienia → Naprawy*; każdy problem znika sam po usta
 
 | Problem | Przyczyna | Co zrobić |
 |---|---|---|
-| Brak zdarzeń ze sterownika | sterownik połączony, ale nie odpowiada na synchronizację w 30 s | włącz w ESPHome „Zezwól urządzeniu na wykonywanie akcji Home Assistant”, sprawdź `mode: bridge`, logi ESPHome |
-| Sterownik niedostępny | brak połączenia > 10 min | zasilanie, Wi-Fi; wyświetlacze trzymają ostatni obraz |
-| Tablica sterownika pełna | `max_nodes` wyświetlaczy w tablicy | usuń nieużywany wyświetlacz albo zwiększ `max_nodes` w YAML |
-| Niezgodna wersja sterownika | inny kontrakt mostu (`proto`) niż integracja | zaktualizuj integrację albo YAML sterownika do tego samego wydania; do tego czasu polecenia są wstrzymane |
-| Wyświetlacza nie ma w sterowniku | urządzenie w HA, a EUI nie ma w tablicy (np. wyczyszczona pamięć sterownika) | **Napraw** → *Dodaj ponownie do sterownika* albo *Usuń urządzenie* |
+| Brak zdarzeń ze koordynatora | koordynator połączony, ale nie odpowiada na synchronizację w 30 s | włącz w ESPHome „Zezwól urządzeniu na wykonywanie akcji Home Assistant”, sprawdź `mode: bridge`, logi ESPHome |
+| Koordynator niedostępny | brak połączenia > 10 min | zasilanie, Wi-Fi; wyświetlacze trzymają ostatni obraz |
+| Tablica koordynatora pełna | `max_nodes` wyświetlaczy w tablicy | usuń nieużywany wyświetlacz albo zwiększ `max_nodes` w YAML |
+| Niezgodna wersja koordynatora | inny kontrakt mostu (`proto`) niż integracja | zaktualizuj integrację albo YAML koordynatora do tego samego wydania; do tego czasu polecenia są wstrzymane |
+| Wyświetlacza nie ma w koordynatorze | urządzenie w HA, a EUI nie ma w tablicy (np. wyczyszczona pamięć koordynatora) | **Napraw** → *Dodaj ponownie do koordynatora* albo *Usuń urządzenie* |
 
 **Diagnostyka**: wpis integracji lub urządzenie → ⋮ → **Pobierz diagnostykę**. Plik zawiera stan synchronizacji,
 tablicę, ustawienia, liczniki i ostatnie zdarzenia; hasła, klucze, dane logowania i tokeny w URL, własny URL NFC i
 stan NFC są zastąpione `**REDACTED**`. Dołącz go do zgłoszenia problemu.
 
-Brak zgłoszeń wyświetlacza: sprawdź baterie (Napięcie baterii > 2,4 V) i odległość od sterownika (Siła sygnału lepsza niż ok. −85 dBm); po restarcie sterownika wyświetlacz bywa słyszany ponownie dopiero po kilku minutach.
+Brak zgłoszeń wyświetlacza: sprawdź baterie (Napięcie baterii > 2,4 V) i odległość od koordynatora (Siła sygnału lepsza niż ok. −85 dBm); po restarcie koordynatora wyświetlacz bywa słyszany ponownie dopiero po kilku minutach.
 
-## Sterownik w trybie slotów
+## Koordynator w trybie slotów
 
-Integracja nie obsługuje trybu slotów (stałe encje `bwry_2_2_ha_<n>_*` z YAML). Sterownik w trybie slotów z opcją
+Integracja nie obsługuje trybu slotów (stałe encje `bwry_2_2_ha_<n>_*` z YAML). Koordynator w trybie slotów z opcją
 `slot_export: true` flow rozpoznaje i proponuje zapis ustawień slotów do migracji; bez tej opcji kończy się
-komunikatem z adresem instrukcji. Przejście na tryb mostu zachowuje parowanie wyświetlaczy (sterownik importuje
+komunikatem z adresem instrukcji. Przejście na tryb mostu zachowuje parowanie wyświetlaczy (koordynator importuje
 tablicę slotów) – kroki, mapowanie encji i powrót: [migracja-most.md](migracja-most.md).

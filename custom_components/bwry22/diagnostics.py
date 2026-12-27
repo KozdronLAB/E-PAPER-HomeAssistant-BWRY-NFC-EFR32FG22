@@ -74,7 +74,7 @@ def _node(coord: Any, eui: str) -> dict[str, Any]:
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: Bwry22ConfigEntry) -> dict[str, Any]:
-    """Controller: connection, sync state, table, settings, counters, recent events."""
+    """Coordinator: connection, sync state, table, settings, counters, recent events."""
     coord = entry.runtime_data
     euis = sorted(set(coord.nodes) | set(coord.store.data["nodes"]))
     return {
@@ -86,7 +86,7 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: Bwry22C
                   "sync_pending": coord.sync_pending, "sync_count": coord.sync_count,
                   "sync_timeouts": coord.sync_timeouts, "last_seq": coord.last_seq, "pairing": coord.pairing,
                   "offline_since_s": round(time.time() - coord.offline_since, 1) if coord.offline_since else None},
-        "controller": coord.controller,
+        "coordinator": coord.controller,
         "frames": coord.frames.diagnostics(),
         "displays": [_node(coord, eui) for eui in euis],
         "ignored": coord.store.ignored,
@@ -97,7 +97,7 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: Bwry22C
 
 async def async_get_device_diagnostics(hass: HomeAssistant, entry: Bwry22ConfigEntry,
                                        device: dr.DeviceEntry) -> dict[str, Any]:
-    """One display (or the controller device: the entry diagnostics)."""
+    """One display (or the coordinator device: the entry diagnostics)."""
     coord = entry.runtime_data
     euis = [ident for dom, ident in device.identifiers if dom == DOMAIN]
     if not euis or (DOMAIN, euis[0]) == coord.controller_identifier:
@@ -105,7 +105,7 @@ async def async_get_device_diagnostics(hass: HomeAssistant, entry: Bwry22ConfigE
     eui = euis[0]
     return {
         "device": {"name": device.name, "name_by_user": device.name_by_user, "sw_version": device.sw_version},
-        "controller_connected": coord.connected,
+        "coordinator_connected": coord.connected,
         **_node(coord, eui),
         "recent_events": _events(coord.recent_events, eui),
     }

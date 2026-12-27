@@ -48,7 +48,7 @@ async def test_entry_diagnostics_redacted(hass: HomeAssistant, hass_client, cont
         assert secret not in dump, secret
     assert "**REDACTED**" in dump
     # useful content stays
-    assert diag["state"]["synced"] is True and diag["controller"]["max_nodes"] == "128"
+    assert diag["state"]["synced"] is True and diag["coordinator"]["max_nodes"] == "128"
     disp = {d["eui"]: d for d in diag["displays"]}[EUI]
     assert disp["table"]["batt_mv"] == "2950" and disp["checkins_since_start"] == 1
     assert disp["settings"]["content"]["url"].startswith("http://**REDACTED**@ha.local:10000/kuchnia?viewport=212x104")

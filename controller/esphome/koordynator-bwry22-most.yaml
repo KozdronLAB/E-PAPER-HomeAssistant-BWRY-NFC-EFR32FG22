@@ -1,20 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# BWRY 2.2 HA controller ("sterownik", ESP32-C6) in BRIDGE MODE - example for the integration (change
-# controller-bridge-mode, contract docs/deweloper/kontrakt-mostu.md).
+# BWRY 2.2 HA coordinator ("koordynator", ESP32-C6) in BRIDGE MODE - example for the integration (bridge
+# contract proto 1).
 #
 # Bridge mode = no entities per display: displays are added, configured and fed with frames from Home Assistant
-# through API actions esphome.<device>_bwry22_* and answer with events esphome.bwry22_* (proto 1). Today's
-# production config is sterownik-bwry22.yaml (slot mode, default); switching a controller to this file is a
-# separate step together with the HA integration (ha-integration-core). The first start in bridge mode imports
-# the slot table (EUIs + firmware state) without changing it, so going back to slot mode keeps the old slots.
+# through API actions esphome.<device>_bwry22_* and answer with events esphome.bwry22_* (proto 1). A coordinator
+# that ran the older slot-mode YAML switches to this file together with the HA integration (migration guide
+# docs/uzytkownik/migracja-most.md). The first start in bridge mode imports the slot table (EUIs + firmware state)
+# without changing it, so going back to slot mode keeps the old slots.
 #
 # Layout (HA /config/esphome/): this file, components/bwry22/... (copy of <repo>/components/bwry22), secrets.yaml
 # (wifi_ssid, wifi_password, kzl_api_key, kzl_ota_password, kzl_ap_password), node_app_v0008.bwfw next to it.
 
 esphome:
-  name: sterownik-bwry22
-  friendly_name: Sterownik BWRY 2.2 HA
-  comment: "BWRY 2.2 HA controller in bridge mode (IEEE 802.15.4 ch 25, PAN 0x4B4C)"
+  name: koordynator-bwry22
+  friendly_name: Koordynator BWRY 2.2 HA
+  comment: "BWRY 2.2 HA coordinator in bridge mode (IEEE 802.15.4 ch 25, PAN 0x4B4C)"
 
 esp32:
   board: esp32-c6-devkitc-1
@@ -46,7 +46,7 @@ wifi:
   password: !secret wifi_password
   power_save_mode: none   # Wi-Fi + 802.15.4 coexistence (same as slot mode)
   ap:
-    ssid: "Sterownik BWRY22 Fallback"
+    ssid: "Koordynator BWRY22 Fallback"
     password: !secret kzl_ap_password
 
 captive_portal:
@@ -69,7 +69,7 @@ bwry22:
   nfc_state_format: query
   nfc_tap_listen: true
   pairing_timeout: 5min
-  # Controller entities (fixed list): Pairing mode, Nodes, Discovered nodes, Frame buffers used, Heap free,
+  # Coordinator entities (fixed list): Pairing mode, Nodes, Discovered nodes, Frame buffers used, Heap free,
   # Heap largest block, Events dropped, Table generation, Table full, Node firmware release - names can be
   # overridden, e.g.:
   # table_full:

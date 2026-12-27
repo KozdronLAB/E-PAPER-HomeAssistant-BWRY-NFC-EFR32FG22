@@ -1,10 +1,10 @@
 # Migracja z trybu slotów na tryb mostu (integracja HA)
 
-Dotyczy sterownika z YAML-em trybu slotów (`controller/esphome/sterownik-bwry22.yaml`, stałe urządzenia „BWRY 2.2 HA
+Dotyczy koordynatora z YAML-em trybu slotów (starsza konfiguracja sprzed integracji, stałe urządzenia „BWRY 2.2 HA
 1…N” z encjami `bwry_2_2_ha_<n>_*`). Po migracji wyświetlaczami zarządza integracja „BWRY 2.2 HA”
 ([integracja-ha.md](integracja-ha.md)): urządzenie na wyświetlacz, bez pustych slotów, treść liczona w HA.
 
-**Wyświetlacze nie wymagają ponownego parowania** – sterownik przy pierwszym starcie w trybie mostu importuje
+**Wyświetlacze nie wymagają ponownego parowania** – koordynator przy pierwszym starcie w trybie mostu importuje
 tablicę slotów (EUI i stan firmware'u) i jej nie zmienia, więc powrót do slotów jest możliwy w każdej chwili.
 
 > **Uwaga – nowe `entity_id`.** Integracja tworzy nowe urządzenia i encje (`text.kuchnia_line_1` zamiast
@@ -14,7 +14,7 @@ tablicę slotów (EUI i stan firmware'u) i jej nie zmienia, więc powrót do slo
 
 ## Krok 1. Eksport ustawień w YAML-u slotów
 
-W ESPHome Device Builder otwórz YAML sterownika i w sekcji `bwry22:` dopisz:
+W ESPHome Device Builder otwórz YAML koordynatora i w sekcji `bwry22:` dopisz:
 
 ```yaml
 bwry22:
@@ -24,30 +24,30 @@ bwry22:
 
 **Install → Wirelessly**. Opcja dodaje tylko akcję `bwry22_slot_export` (nazwy, linie tekstu, akcent, interwał,
 NFC, przyłożenia, automatyczna aktualizacja, a z potokiem obrazów `content_sources:` także źródło treści, adres obrazu
-i okres odświeżania każdego zajętego slotu); działanie sterownika się nie zmienia. Komponent starszy niż wydanie
+i okres odświeżania każdego zajętego slotu); działanie koordynatora się nie zmienia. Komponent starszy niż wydanie
 1.0.0 nie eksportuje źródła, adresu ani okresu – po migracji ustaw je wtedy ręcznie na urządzeniu wyświetlacza.
 
-W integracji ESPHome (*Ustawienia → Urządzenia i usługi → ESPHome → sterownik → Konfiguruj*) włącz **„Zezwól
-urządzeniu na wykonywanie akcji Home Assistant”** – bez tego zdarzenia sterownika nie docierają do HA.
+W integracji ESPHome (*Ustawienia → Urządzenia i usługi → ESPHome → koordynator → Konfiguruj*) włącz **„Zezwól
+urządzeniu na wykonywanie akcji Home Assistant”** – bez tego zdarzenia koordynatora nie docierają do HA.
 
 ## Krok 2. Integracja i zapis ustawień slotów
 
 1. Zainstaluj integrację z Marketplace ([integracja-ha.md](integracja-ha.md#instalacja-marketplace); wymagany HA
    2026.11 lub nowszy).
-2. *Dodaj integrację → BWRY 2.2 HA* → wybierz urządzenie ESPHome sterownika.
-3. Integracja rozpozna tryb slotów z eksportem i pokaże krok **„Sterownik w trybie slotów – zapis ustawień do
+2. *Dodaj integrację → BWRY 2.2 HA* → wybierz urządzenie ESPHome koordynatora.
+3. Integracja rozpozna tryb slotów z eksportem i pokaże krok **„Koordynator w trybie slotów – zapis ustawień do
    migracji”** → **Zatwierdź**. Komunikat końcowy podaje liczbę zapisanych slotów.
 
-Powstaje wpis integracji bez wyświetlaczy (sterownik nie ma jeszcze akcji mostu). Jeśli sterownik zostanie w trybie
-slotów dłużej niż 10 minut, Repairs przypomni o kroku 3 („Sterownik nie jest w trybie mostu”).
+Powstaje wpis integracji bez wyświetlaczy (koordynator nie ma jeszcze akcji mostu). Jeśli koordynator zostanie w trybie
+slotów dłużej niż 10 minut, Repairs przypomni o kroku 3 („Koordynator nie jest w trybie mostu”).
 
-Bez kroku 1 (sterownik bez `slot_export`) flow kończy się komunikatem „nie jest w trybie mostu” – możesz wtedy
+Bez kroku 1 (koordynator bez `slot_export`) flow kończy się komunikatem „nie jest w trybie mostu” – możesz wtedy
 przejść od razu do kroku 3; wyświetlacze dostaną ustawienia domyślne i nazwy z EUI („Migracja bez zapisu”).
 
 ## Krok 3. YAML trybu mostu
 
-1. Zachowaj kopię obecnego YAML-a (Builder → sterownik → ⋮ → *Download YAML*) – to Twoja droga powrotu.
-2. Zamień zawartość na `controller/esphome/sterownik-bwry22-most.yaml` z wydania, **zostawiając te same**
+1. Zachowaj kopię obecnego YAML-a (Builder → koordynator → ⋮ → *Download YAML*) – to Twoja droga powrotu.
+2. Zamień zawartość na `controller/esphome/koordynator-bwry22-most.yaml` z wydania, **zostawiając te same**
    `esphome: name:` i sekrety (`kzl_api_key`, Wi-Fi, OTA): ta sama nazwa = to samo urządzenie ESPHome w HA, więc wpis
    integracji z kroku 2 go rozpozna. Przenieś też swoją wartość `node_firmware:` i `channel:`/`pan_id:`, jeśli je
    zmieniałeś.
@@ -55,16 +55,16 @@ przejść od razu do kroku 3; wyświetlacze dostaną ustawienia domyślne i nazw
 
 ## Krok 4. Przejęcie wyświetlaczy
 
-Gdy sterownik wróci online z akcjami mostu, integracja sama wykonuje synchronizację: każdy wyświetlacz z tablicy
+Gdy koordynator wróci online z akcjami mostu, integracja sama wykonuje synchronizację: każdy wyświetlacz z tablicy
 pojawia się jako urządzenie. Wyświetlacz z `origin_slot` (numer dawnego slotu), dla którego w kroku 2 zapisano
 ustawienia, dostaje nazwę urządzenia, linie tekstu, kolor akcentu, źródło treści, adres obrazu, okres odświeżania,
-interwał, rekord NFC, przyłożenia i automatyczną aktualizację tego slotu; integracja wysyła je do sterownika i rysuje ekran w HA. Ekran zmieni się przy najbliższym
+interwał, rekord NFC, przyłożenia i automatyczną aktualizację tego slotu; integracja wysyła je do koordynatora i rysuje ekran w HA. Ekran zmieni się przy najbliższym
 zgłoszeniu (do ~1 interwału).
 
 Jeśli nic się nie dzieje po kilku minutach: wpis integracji → ⋮ → **Skonfiguruj ponownie** → wybierz ten sam
-sterownik (wymusza nową synchronizację), a w Repairs sprawdź „Brak zdarzeń ze sterownika”.
+koordynator (wymusza nową synchronizację), a w Repairs sprawdź „Brak zdarzeń ze koordynatora”.
 
-Sprawdź: liczba w encji **Wyświetlacze** sterownika = liczba zajętych slotów, każdy wyświetlacz ma **Ostatni kontakt**
+Sprawdź: liczba w encji **Wyświetlacze** koordynatora = liczba zajętych slotów, każdy wyświetlacz ma **Ostatni kontakt**
 z ostatnich minut, a **Ekran aktualny** = włączony po zgłoszeniu.
 
 ## Krok 5. Sprzątanie starych encji
@@ -108,14 +108,14 @@ Pełny opis nowych encji: [integracja-ha.md](integracja-ha.md#encje).
 Encje pakietu treści (`content_sources:`), jeśli były używane: *Content source* → **Źródło treści**
 (`select.kuchnia_content_source`), adres dashboardu/grafiki → **Adres obrazu** (`text.kuchnia_picture_url`).
 
-Encje sterownika:
+Encje koordynatora:
 
 | Encja slotów | Odpowiednik w integracji |
 |---|---|
-| Pairing mode (`switch.sterownik_bwry_2_2_ha_pairing_mode`) | **Tryb parowania** urządzenia sterownika integracji (`switch.sterownik_bwry22_pairing_mode`) |
+| Pairing mode (`switch.koordynator_bwry_2_2_ha_pairing_mode`) | **Tryb parowania** urządzenia koordynatora integracji (`switch.koordynator_bwry22_pairing_mode`) |
 | Pairing status, Discovered nodes | powiadomienia „Wykryto wyświetlacz e-paper” w *Urządzenia i usługi* |
 | Add node EUI | wpis integracji → **Konfiguruj** → EUI |
-| Wi-Fi signal, Uptime, Restart | bez zmian – encje urządzenia ESPHome sterownika |
+| Wi-Fi signal, Uptime, Restart | bez zmian – encje urządzenia ESPHome koordynatora |
 
 Nowe w integracji (bez odpowiednika w slotach): Status treści, Podgląd ekranu, Połączenie, Jakość łącza, Firmware
 (wersja), Rekord NFC / NFC: własny URL / NFC: status, Zgłaszanie przyłożeń, Przyłożenie NFC.
@@ -125,7 +125,7 @@ Nowe w integracji (bez odpowiednika w slotach): Status treści, Podgląd ekranu,
 1. Builder → wgraj zachowaną kopię YAML-a slotów (**Install → Wirelessly**). Tablica slotów jest nietknięta przez
    import – wyświetlacze wracają do swoich slotów bez parowania.
 2. Wpis integracji usuń (*Urządzenia i usługi → BWRY 2.2 HA → ⋮ → Usuń*) albo zostaw wyłączony; usunięcie wpisu nie
-   zmienia sterownika.
+   zmienia koordynatora.
 3. Stare encje slotów wracają z dotychczasowymi `entity_id`, jeśli nie zostały usunięte w kroku 5; usunięte HA utworzy
    ponownie (sprawdź `entity_id` w automatyzacjach).
 
