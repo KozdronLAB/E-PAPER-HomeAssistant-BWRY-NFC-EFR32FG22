@@ -1,0 +1,87 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# BWRY 2.2 HA controller ("sterownik", ESP32-C6) in BRIDGE MODE - example for the integration (change
+# controller-bridge-mode, contract docs/deweloper/kontrakt-mostu.md).
+#
+# Bridge mode = no entities per display: displays are added, configured and fed with frames from Home Assistant
+# through API actions esphome.<device>_bwry22_* and answer with events esphome.bwry22_* (proto 1). Today's
+# production config is sterownik-bwry22.yaml (slot mode, default); switching a controller to this file is a
+# separate step together with the HA integration (ha-integration-core). The first start in bridge mode imports
+# the slot table (EUIs + firmware state) without changing it, so going back to slot mode keeps the old slots.
+#
+# Layout (HA /config/esphome/): this file, components/bwry22/... (copy of <repo>/components/bwry22), secrets.yaml
+# (wifi_ssid, wifi_password, kzl_api_key, kzl_ota_password, kzl_ap_password), node_app_v0008.bwfw next to it.
+
+esphome:
+  name: sterownik-bwry22
+  friendly_name: Sterownik BWRY 2.2 HA
+  comment: "BWRY 2.2 HA controller in bridge mode (IEEE 802.15.4 ch 25, PAN 0x4B4C)"
+
+esp32:
+  board: esp32-c6-devkitc-1
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [bwry22]
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+  level: DEBUG
+
+# bwry22 in bridge mode turns on custom_services + homeassistant_services itself (actions from C++, HA events)
+api:
+  encryption:
+    key: !secret kzl_api_key
+
+ota:
+  - platform: esphome
+    password: !secret kzl_ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none   # Wi-Fi + 802.15.4 coexistence (same as slot mode)
+  ap:
+    ssid: "Sterownik BWRY22 Fallback"
+    password: !secret kzl_ap_password
+
+captive_portal:
+
+bwry22:
+  id: bwry22_hub
+  mode: bridge
+  channel: 25
+  pan_id: 0x4B4C
+  tx_power: 5
+  coex_rx_priority: idle
+  # displays in the bridge table (NVS); 128 = default, upper limit 256 until the C6 measurement (task 7.2)
+  max_nodes: 128
+  # frame buffers (5512 B each, internal RAM): frames waiting for their display's next check-in
+  image_buffers: 4
+  # HA events waiting for every API client's TX buffer
+  event_queue: 64
+  # signed node firmware release, offered with bwry22_fw_install (or auto_update per display)
+  node_firmware: node_app_v0008.bwfw
+  nfc_state_format: query
+  nfc_tap_listen: true
+  pairing_timeout: 5min
+  # Controller entities (fixed list): Pairing mode, Nodes, Discovered nodes, Frame buffers used, Heap free,
+  # Heap largest block, Events dropped, Table generation, Table full, Node firmware release - names can be
+  # overridden, e.g.:
+  # table_full:
+  #   name: "Tablica wyświetlaczy pełna"
+
+sensor:
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+  - platform: uptime
+    name: "Uptime"
+
+button:
+  - platform: restart
+    name: "Restart"

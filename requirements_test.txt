@@ -1,0 +1,3 @@
+# Test dependencies of the integration (CI: .github/workflows/tests.yml); Home Assistant 2026.10.x
+pytest-homeassistant-custom-component==0.13.375
+pillow>=12.0

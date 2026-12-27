@@ -1,0 +1,22 @@
+Licence of the BWRY 2.2 HA ESPHome controller files
+===================================================
+
+The following files are KozdronLAB code, licensed under the GNU General Public
+License v3.0 or later (SPDX: GPL-3.0-or-later), consistent with ESPHome's
+Python code base (GPLv3) that the component plugs into:
+
+  components/bwry22/          (Python config/codegen + C++ runtime)
+  controller/esphome/             (example YAML, docs)
+  tests/test_bwry22_image.py, tests/bwry22_image_host.cpp
+
+Full licence text: https://www.gnu.org/licenses/gpl-3.0.txt
+
+Every source file carries an SPDX-License-Identifier header.
+
+Third-party pieces used at build time (not copied into this repository):
+  - ESPHome (C++ runtime MIT, Python GPLv3)
+  - ESP-IDF incl. the ieee802154 / esp_coex components (Apache-2.0, Espressif PHY blobs)
+  - Roboto font downloaded by ESPHome from Google Fonts (Apache-2.0 / OFL)
+
+No OpenEPaperLink code, protocol definitions or assets are used; the radio
+protocol is KZL protocol v1 (docs/protocol-v1.md).

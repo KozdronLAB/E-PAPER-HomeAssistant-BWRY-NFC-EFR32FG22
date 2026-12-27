@@ -1,0 +1,13 @@
+{
+  "domain": "bwry22",
+  "name": "BWRY 2.2 HA",
+  "codeowners": ["@KozdronLAB"],
+  "config_flow": true,
+  "dependencies": ["esphome"],
+  "documentation": "https://github.com/KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22",
+  "integration_type": "hub",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

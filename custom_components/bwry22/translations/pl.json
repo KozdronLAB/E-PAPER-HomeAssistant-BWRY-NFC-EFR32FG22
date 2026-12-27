@@ -1,0 +1,324 @@
+{
+  "config": {
+    "flow_title": "Wyświetlacz e-paper {eui}",
+    "step": {
+      "user": {
+        "title": "Sterownik BWRY 2.2 HA",
+        "description": "Wybierz urządzenie ESPHome sterownika w trybie mostu (`mode: bridge`). Sterownik w trybie slotów trzeba najpierw przełączyć: {migration_url}",
+        "data": {
+          "esphome_entry_id": "Urządzenie ESPHome"
+        },
+        "data_description": {
+          "esphome_entry_id": "Sterownik musi być połączony i udostępniać akcje mostu bwry22."
+        }
+      },
+      "confirm": {
+        "title": "Wykryto wyświetlacz e-paper {eui}",
+        "description": "Sterownik w trybie parowania usłyszał wyświetlacz {eui} (sygnał {rssi} dBm, firmware {fw}). Dodać go?",
+        "data": {
+          "name": "Nazwa"
+        }
+      },
+      "slot_export": {
+        "title": "Sterownik w trybie slotów – zapis ustawień do migracji",
+        "description": "Ten sterownik działa jeszcze na YAML-u trybu slotów. Zatwierdź, aby zapisać w Home Assistant ustawienia jego slotów (nazwy, linie tekstu, akcent, interwał, NFC, przyłożenia, automatyczna aktualizacja). Potem przełącz YAML sterownika na `mode: bridge` i wgraj go; wyświetlacze zachowają parowanie i dostaną zapisane ustawienia. Instrukcja: {migration_url}"
+      }
+    },
+    "create_entry": {
+      "slot_export_saved": "Zapisano ustawienia {count} slotów. Teraz przełącz YAML sterownika na `mode: bridge` i wgraj go (ESPHome Device Builder). Integracja przejmie wyświetlacze sama, gdy sterownik wróci. Instrukcja: {migration_url}"
+    },
+    "error": {
+      "not_connected": "Sterownik nie jest połączony z Home Assistant (sprawdź urządzenie ESPHome).",
+      "no_response": "Sterownik nie odpowiedział w 10 s (sprawdź akcje i zdarzenia integracji ESPHome).",
+      "table_full": "Tablica sterownika jest pełna.",
+      "budget": "Sterownik nie ma pamięci na kolejny wyświetlacz.",
+      "bad_eui": "Nieprawidłowy EUI.",
+      "unknown": "Nieoczekiwany błąd."
+    },
+    "abort": {
+      "already_configured": "Ten sterownik jest już skonfigurowany.",
+      "already_in_progress": "Ten wyświetlacz jest już dodawany.",
+      "no_esphome": "Nie znaleziono urządzenia ESPHome. Najpierw dodaj sterownik w integracji ESPHome.",
+      "not_bridge": "Sterownik nie jest w trybie mostu. Instrukcja migracji: {migration_url}",
+      "slot_export_saved": "Zapisano ustawienia {count} slotów. Teraz przełącz YAML sterownika na `mode: bridge` i wgraj go. Instrukcja: {migration_url}",
+      "reconfigure_successful": "Sterownik został skonfigurowany ponownie.",
+      "wrong_controller": "To inny sterownik niż ten z tego wpisu.",
+      "display_added": "Dodano wyświetlacz {name}.",
+      "table_full": "Tablica sterownika jest pełna – wyświetlacz nie został dodany. Najpierw usuń nieużywany wyświetlacz.",
+      "controller_gone": "Sterownik tego wyświetlacza nie jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dodaj wyświetlacz po EUI",
+        "description": "EUI z naklejki wyświetlacza: 16 cyfr szesnastkowych, dozwolone `:` i `-`.",
+        "data": {
+          "eui": "EUI",
+          "name": "Nazwa"
+        }
+      }
+    },
+    "error": {
+      "bad_eui": "EUI musi mieć 16 cyfr szesnastkowych.",
+      "not_connected": "Sterownik nie jest połączony z Home Assistant.",
+      "no_response": "Sterownik nie odpowiedział w 10 s.",
+      "table_full": "Tablica sterownika jest pełna.",
+      "budget": "Sterownik nie ma pamięci na kolejny wyświetlacz.",
+      "unknown": "Nieoczekiwany błąd."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "bridge_connection": {
+        "name": "Połączenie z mostem"
+      },
+      "screen_current": {
+        "name": "Ekran aktualny"
+      },
+      "connection": {
+        "name": "Połączenie"
+      }
+    },
+    "sensor": {
+      "max_displays": {
+        "name": "Limit wyświetlaczy"
+      },
+      "buffers": {
+        "name": "Bufory ramek"
+      },
+      "battery_voltage": {
+        "name": "Napięcie baterii"
+      },
+      "battery": {
+        "name": "Bateria"
+      },
+      "rssi": {
+        "name": "Siła sygnału"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "last_contact": {
+        "name": "Ostatni kontakt"
+      },
+      "checkins": {
+        "name": "Check-iny"
+      },
+      "firmware": {
+        "name": "Firmware"
+      },
+      "lqi": {
+        "name": "Jakość łącza"
+      },
+      "content_status": {
+        "name": "Status treści",
+        "state": {
+          "idle": "Bezczynny",
+          "rendering": "Renderowanie",
+          "queued": "W kolejce",
+          "sending": "Wysyłanie",
+          "sent": "Wysłano",
+          "unchanged": "Bez zmian",
+          "pool_full": "Czeka na bufor",
+          "no_url": "Brak adresu obrazu",
+          "bad_url": "Zły adres",
+          "timeout": "Przekroczony czas pobierania",
+          "too_large": "Obraz za duży",
+          "http_error": "Błąd serwera",
+          "network": "Błąd sieci",
+          "bad_image": "To nie jest obraz",
+          "error": "Błąd"
+        }
+      },
+      "nfc_status": {
+        "name": "NFC: status",
+        "state": {
+          "idle": "Bezczynny",
+          "queued": "W kolejce",
+          "written": "Zapisano",
+          "unchanged": "Bez zmian",
+          "crc_error": "Błąd CRC przesyłu",
+          "timeout": "Przekroczony czas przesyłu",
+          "rate_limited": "Limit zapisów",
+          "no_tag": "Brak tagu",
+          "i2c_error": "Tag zajęty albo błąd I2C",
+          "verify_failed": "Weryfikacja nieudana",
+          "bad_record": "Nieprawidłowy rekord",
+          "low_battery": "Za niska bateria",
+          "supply_fault": "Błąd zasilania tagu",
+          "too_large": "Rekord za duży",
+          "nfc_unsupported": "Nieobsługiwane",
+          "error": "Błąd"
+        }
+      }
+    },
+    "switch": {
+      "tap_reporting": {
+        "name": "Zgłaszanie przyłożeń"
+      }
+    },
+    "number": {
+      "interval": {
+        "name": "Interwał"
+      },
+      "led_duration": {
+        "name": "Czas świecenia LED"
+      },
+      "refresh_period": {
+        "name": "Okres odświeżania"
+      }
+    },
+    "button": {
+      "identify": {
+        "name": "Identyfikuj"
+      },
+      "refresh": {
+        "name": "Odśwież teraz"
+      }
+    },
+    "light": {
+      "led_rgb": {
+        "name": "LED RGB"
+      },
+      "led_white": {
+        "name": "LED biała"
+      }
+    },
+    "select": {
+      "content_source": {
+        "name": "Źródło treści",
+        "state": {
+          "text": "Tekst",
+          "dashboard": "Dashboard",
+          "picture": "Grafika"
+        }
+      },
+      "accent": {
+        "name": "Kolor akcentu",
+        "state": {
+          "red": "Czerwony",
+          "yellow": "Żółty",
+          "black": "Czarny"
+        }
+      },
+      "nfc_record": {
+        "name": "Rekord NFC",
+        "state": {
+          "keep": "Bez zmian",
+          "ha_tag": "Tag HA",
+          "ha_tag_state": "Tag HA + stan",
+          "custom_url": "Własny URL"
+        }
+      }
+    },
+    "text": {
+      "line1": {
+        "name": "Linia 1"
+      },
+      "line2": {
+        "name": "Linia 2"
+      },
+      "line3": {
+        "name": "Linia 3"
+      },
+      "image_url": {
+        "name": "Adres obrazu"
+      },
+      "nfc_url": {
+        "name": "NFC: własny URL"
+      }
+    },
+    "image": {
+      "screen_preview": {
+        "name": "Podgląd ekranu"
+      }
+    },
+    "event": {
+      "nfc_tap": {
+        "name": "Przyłożenie NFC",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "tap": "Przyłożenie",
+              "tap_late": "Przyłożenie (zgłoszone później)"
+            }
+          }
+        }
+      }
+    },
+    "update": {
+      "firmware_update": {
+        "name": "Firmware"
+      }
+    }
+  },
+  "issues": {
+    "table_full": {
+      "title": "Tablica sterownika pełna",
+      "description": "Sterownik ma już {max_nodes} wyświetlaczy. Usuń nieużywany wyświetlacz, żeby dodać nowy."
+    },
+    "incompatible_proto": {
+      "title": "Niezgodna wersja sterownika",
+      "description": "Sterownik używa kontraktu mostu w wersji {proto}, a ta integracja obsługuje wersję {supported}. Zaktualizuj integrację (albo YAML sterownika), żeby wersje się zgadzały; do tego czasu polecenia nie są wysyłane."
+    },
+    "no_events": {
+      "title": "Brak zdarzeń ze sterownika {name}",
+      "description": "Sterownik {name} jest połączony, ale nie odpowiedział na synchronizację w ciągu {seconds} s. W Ustawienia → Urządzenia i usługi → ESPHome → sterownik → Konfiguruj włącz „Zezwól urządzeniu na wykonywanie akcji Home Assistant”, sprawdź, czy YAML sterownika jest w trybie mostu (`mode: bridge`), i przejrzyj logi ESPHome. Problem zniknie po najbliższej udanej synchronizacji."
+    },
+    "controller_offline": {
+      "title": "Sterownik {name} niedostępny",
+      "description": "Sterownik {name} nie jest połączony z Home Assistant od ponad {minutes} minut. Sprawdź zasilanie i Wi-Fi (stan urządzenia ESPHome). Wyświetlacze pokazują ostatni obraz; problem zniknie, gdy sterownik wróci."
+    },
+    "controller_not_bridge": {
+      "title": "Sterownik {name} nie jest w trybie mostu",
+      "description": "Sterownik {name} jest online, ale od ponad {minutes} minut nie ma akcji mostu – jego YAML jest nadal w trybie slotów. Przełącz YAML na `mode: bridge` i wgraj go (instrukcja migracji: {migration_url}). Problem zniknie po pierwszej synchronizacji."
+    },
+    "orphan_device": {
+      "title": "Wyświetlacza {name} nie ma w sterowniku",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Wyświetlacza {eui} nie ma w sterowniku",
+            "description": "Wyświetlacz {eui} jest w Home Assistant, ale nie ma go w tablicy sterownika (np. po wyczyszczeniu pamięci sterownika). Wybierz, co zrobić.",
+            "menu_options": {
+              "readd": "Dodaj go ponownie do sterownika",
+              "remove": "Usuń urządzenie z Home Assistant"
+            }
+          },
+          "readd": {
+            "title": "Ponowne dodanie wyświetlacza {eui}",
+            "description": "Wyświetlacz wraca do tablicy sterownika z ustawieniami z Home Assistant. Pojawi się po najbliższym zgłoszeniu."
+          },
+          "remove": {
+            "title": "Usunięcie wyświetlacza {eui}",
+            "description": "Urządzenie i jego encje znikną z Home Assistant. Wyświetlacz można później dodać ponownie (tryb parowania albo EUI)."
+          }
+        },
+        "error": {
+          "not_connected": "Sterownik nie jest połączony z Home Assistant.",
+          "no_response": "Sterownik nie odpowiedział w ciągu 10 s.",
+          "table_full": "Tablica sterownika jest pełna.",
+          "budget": "Sterownikowi brakuje pamięci na kolejny wyświetlacz.",
+          "unknown": "Nieoczekiwany błąd."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "bridge_error": {
+      "message": "Sterownik odrzucił {cmd}: {reason}"
+    },
+    "remove_failed": {
+      "message": "Nie udało się usunąć wyświetlacza ze sterownika ({reason})."
+    },
+    "esphome_entry_missing": {
+      "message": "Wpis ESPHome sterownika już nie istnieje."
+    }
+  },
+  "device_automation": {
+    "trigger_type": {
+      "nfc_tapped": "Przyłożono telefon"
+    }
+  }
+}
