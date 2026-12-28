@@ -15,7 +15,7 @@ potwierdziliśmy; **nieznane** = nie badaliśmy.
   debugowania**, więc sonda SWD łączy się z układem od razu – bez kasowania i bez utraty danych.
 - **Aktualizacje radiowe (OTA) przyjmują tylko obrazy podpisane kluczem BWRY** (Ed25519). Własny firmware wgrasz
   wyłącznie przez SWD. Po wgraniu własnego firmware'u wyświetlacz przestaje współpracować z BWRY 2.2 HA, dopóki nie
-  przywrócisz obrazu fabrycznego (niżej).
+  przywrócisz kopii z kroku 1 albo obrazu przywracania od KozdronLAB (niżej).
 - **Nie włączaj blokady debugowania** (np. polecenia „lock” w narzędziach producenta układu) – może być nieodwracalna
   albo wymagać skasowania całego układu.
 - Pracuj **z wyjętymi bateriami**: płytka jest wtedy zasilana 3,3 V z sondy. **Nigdy 5 V.**
@@ -102,24 +102,27 @@ narzędzia na pyOCD):
 
 Po wgraniu własnego firmware'u wyświetlacz nie zgłosi się do koordynatora BWRY (to oczekiwane).
 
-## Krok 3. Powrót do firmware'u BWRY (obraz fabryczny)
+## Krok 3. Powrót do firmware'u BWRY
 
-> **Nietestowane.** Wgrywania obrazu fabrycznego narzędziami ogólnymi (Simplicity Commander, pyOCD z pakietem
-> Silicon Labs, OpenOCD, J-Link) **nie sprawdziliśmy** – w projekcie obrazy wgrywa własne narzędzie, które nie jest
-> publiczne. Poniższe kroki wynikają z układu pamięci i dokumentacji narzędzi, ale nie zostały wykonane na sprzęcie.
-> Zanim zaczniesz, miej kopię z kroku 1. Jeśli coś nie zadziała, napisz w Issues – wyświetlacz z odblokowanym SWD
+Są dwie drogi:
+
+1. **Własna kopia z kroku 1** (zalecane): wgraj `flash_<EUI>.bin` z powrotem **pod adres 0** (plik ma 256 KiB i
+   zawiera bootloader BWRY, aplikację, slot B i rekordy rozruchu), np.
+   `commander flash flash_<EUI>.bin --address 0x0` albo `pyocd flash -t <cel z pakietu> --base-address 0 flash_<EUI>.bin`.
+   Stronę UserData zostaw bez zmian (kopia `userdata_<EUI>.bin` służy tylko do odtworzenia, gdyby została skasowana).
+2. **Obraz przywracania BWRY od KozdronLAB**: obraz fabryczny wyświetlacza **nie jest publikowany** w wydaniach.
+   Jeśli nie masz kopii, napisz na [kozdrond@gmail.com](mailto:kozdrond@gmail.com) i podaj numer seryjny albo EUI-64
+   wyświetlacza (z naklejki albo z Home Assistant) – kupujący dostaje obraz przywracania przygotowany dla swojej
+   sztuki, z instrukcją wgrania pod adres 0.
+
+> **Nietestowane.** Wgrywania narzędziami ogólnymi (Simplicity Commander, pyOCD z pakietem Silicon Labs, OpenOCD,
+> J-Link) **nie sprawdziliśmy** – w projekcie obrazy wgrywa własne narzędzie, które nie jest publiczne. Kroki wynikają
+> z układu pamięci i dokumentacji narzędzi. Jeśli coś nie zadziała, napisz w Issues – wyświetlacz z odblokowanym SWD
 > zawsze da się zaprogramować ponownie.
 
-1. Z [wydań](https://github.com/KozdronLAB/E-PAPER-HomeAssistant-BWRY-NFC-EFR32FG22/releases) pobierz
-   `factory_node_app_vXXXX.bin` (najnowszy) i `SHA256SUMS`; sprawdź sumę (`sha256sum -c SHA256SUMS --ignore-missing`).
-2. Wgraj go **pod adres 0** (plik ma 256 KiB: bootloader BWRY 16 KiB + aplikacja w slocie A, reszta `0xFF`, co kasuje
-   slot B i rekordy rozruchu), np. `commander flash factory_node_app_vXXXX.bin --address 0x0` albo
-   `pyocd flash -t <cel z pakietu> --base-address 0 factory_node_app_vXXXX.bin`.
-   Możesz też wgrać z powrotem własną kopię `flash_<EUI>.bin` z kroku 1 (też pod adres 0).
-3. Odłącz sondę, włóż baterie. Wyświetlacz mrugnie na zielono przy pierwszym zgłoszeniu; w Home Assistant włącz
-   *Pairing mode* na koordynatorze → pojawi się „Wykryto wyświetlacz e-paper” → **Dodaj**.
-
-Obraz fabryczny ma wbudowany klucz publiczny BWRY, więc po powrocie wyświetlacz znów przyjmuje aktualizacje radiowe.
+Po wgraniu odłącz sondę i włóż baterie. Wyświetlacz mrugnie na zielono przy pierwszym zgłoszeniu; w Home Assistant
+włącz *Pairing mode* na koordynatorze → pojawi się „Wykryto wyświetlacz e-paper” → **Dodaj**. Firmware BWRY ma
+wbudowany klucz publiczny BWRY, więc po powrocie wyświetlacz znów przyjmuje aktualizacje radiowe.
 
 ## Układ pamięci firmware'u BWRY
 
@@ -182,9 +185,11 @@ repozytorium; licencja plików firmware'u: [LICENSE](../../LICENSE).
 - Verified probe: ST-Link V2 clone with Hybridlink (CMSIS-DAP) + pyOCD. Raspberry Pi Pico debugprobe, J-Link,
   OpenOCD, Simplicity Commander: not tested here.
 - Back up first: `pyocd cmd -t cortex_m -c "savemem 0 0x40000 flash.bin"` and UserData
-  (`savemem 0x0FE00000 0x400`). Restore BWRY: flash `factory_node_app_vXXXX.bin` from the releases at **address 0**
-  (needs a tool with an EFR32 series 2 flash algorithm, e.g. Simplicity Commander or pyOCD with the Silicon Labs pack).
-  **Not tested:** restoring with these generic tools has not been tried on hardware (the project flashes with its own,
+  (`savemem 0x0FE00000 0x400`). Restore BWRY: flash your own `flash_<EUI>.bin`
+  backup back at **address 0** (needs a tool with an EFR32 series 2 flash algorithm, e.g. Simplicity Commander or pyOCD
+  with the Silicon Labs pack). The BWRY display factory image is **not published** in the releases; without a backup,
+  buyers get a restore image for their unit on request: e-mail kozdrond@gmail.com with the serial number or EUI-64.
+  **Not tested:** flashing with these generic tools has not been tried on hardware (the project flashes with its own,
   non-public tool) - keep your backup and report problems in Issues.
 - Hardware: EFR32FG22C121F256GM40 (Cortex-M33, 256 KiB flash, 32 KiB RAM, 2.4 GHz 802.15.4), PDI EL021TS1 2.2"
   104×212 BWRY panel (COG 0x0302), RGB + white LED, NXP NTAG I²C 1k NFC (NT3H1101 or NT3H2111, variant unknown),

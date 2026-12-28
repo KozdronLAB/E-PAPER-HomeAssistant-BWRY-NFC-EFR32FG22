@@ -13,7 +13,8 @@ This repository contains parts under different licences:
    docs/, README.md, CHANGELOG.md, NOTICE.md
    -> Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International   (LICENSES/CC-BY-NC-SA-4.0.txt)
 
-3. Display firmware files attached to the releases (*.bwfw, factory images of the display) - not in this tree
+3. Display firmware files (*.bwfw attached to the releases; display restore/factory images provided by KozdronLAB
+   on request) - not in this tree
    -> PolyForm Noncommercial License 1.0.0   (LICENSES/PolyForm-Noncommercial-1.0.0.md)
       Required Notice: Copyright (c) 2026 KozdronLAB (https://kozdronlab.pl)
    Personal, hobby and other noncommercial use is allowed. Other commercial use requires a separate licence

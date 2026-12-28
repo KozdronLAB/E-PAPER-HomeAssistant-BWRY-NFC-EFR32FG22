@@ -122,8 +122,9 @@ jak każde inne, także przy aktualizacjach.
 ## Dla zaawansowanych
 
 - Wyświetlacz to układ **Silicon Labs EFR32FG22** z **odblokowanym debugiem SWD** – możesz zrobić kopię, wgrać
-  własny firmware (Simplicity SDK albo inne narzędzia SWD) i wrócić do firmware'u BWRY obrazem z wydań. Pady, sondy,
-  kopia, przywrócenie i zasoby sprzętowe: **[docs/sprzet/programowanie.md](docs/sprzet/programowanie.md)**.
+  własny firmware (Simplicity SDK albo inne narzędzia SWD) i wrócić do firmware'u BWRY z własnej kopii. Obraz
+  fabryczny wyświetlacza nie jest publikowany – bez kopii kupujący dostaje obraz przywracania na prośbę (numer seryjny
+  albo EUI-64 na [kozdrond@gmail.com](mailto:kozdrond@gmail.com)). Pady, sondy, kopia, przywrócenie i zasoby sprzętowe: **[docs/sprzet/programowanie.md](docs/sprzet/programowanie.md)**.
 - Aktualizacje radiowe przyjmują tylko obrazy podpisane kluczem BWRY; własny firmware wgrywasz przez SWD.
 - Komponent ESPHome koordynatora: [`components/bwry22/`](components/bwry22/) (`external_components` z tagu wydania),
   YAML trybu mostu: [`controller/esphome/koordynator-bwry22-most.yaml`](controller/esphome/koordynator-bwry22-most.yaml).
@@ -147,7 +148,7 @@ nim ukryte). Sprawy zakupu i reklamacji: [kozdrond@gmail.com](mailto:kozdrond@gm
 | Integracja HA, komponent ESPHome, YAML koordynatora, testy | GPL-3.0-or-later | używać, zmieniać, udostępniać; zmienione wersje udostępniasz na tej samej licencji z kodem źródłowym |
 | Dokumentacja i zdjęcia | CC BY-NC-SA 4.0 | kopiować i przerabiać niekomercyjnie, z podaniem autora |
 | Firmware wyświetlacza na urządzeniu kupionym od KozdronLAB | PolyForm Noncommercial 1.0.0 **+ wyjątek dla kupujących** | używać do **dowolnego celu, także w firmie**, z aktualizacjami od KozdronLAB; **sprzedać** lub oddać urządzenie razem z firmware'em |
-| Same pliki firmware'u (`.bin`/`.bwfw` z wydań) osobno | PolyForm Noncommercial 1.0.0 | używać i dzielić się niekomercyjnie; kopiowanie, rozpowszechnianie lub sprzedaż samego firmware'u albo użycie na innym sprzęcie w celach komercyjnych – tylko za zgodą KozdronLAB |
+| Same pliki firmware'u wyświetlacza (`.bwfw` z wydań, obrazy przywracania) osobno | PolyForm Noncommercial 1.0.0 | używać i dzielić się niekomercyjnie; kopiowanie, rozpowszechnianie lub sprzedaż samego firmware'u albo użycie na innym sprzęcie w celach komercyjnych – tylko za zgodą KozdronLAB |
 
 Po ludzku: **kupiłeś wyświetlacz – używasz go, jak chcesz** (w domu, w biurze, w firmie) i możesz go
 odsprzedać z firmware'em. Ograniczenie dotyczy tylko samego firmware'u: nie wolno go kopiować, rozpowszechniać ani
@@ -172,7 +173,8 @@ display firmware updates.
   integration, 2.4 GHz Wi-Fi; own coordinator builds: ESPHome 2026.12.x. The coordinator's ESPHome entities keep
   English names in v1.0 (Pairing mode, Nodes, …); integration entities are Polish/English by HA language.
 - **Advanced:** the display is a Silicon Labs EFR32FG22 with **SWD debug unlocked** – back up, flash your own
-  firmware, restore the BWRY factory image: [docs/sprzet/programowanie.md](docs/sprzet/programowanie.md) (English
+  firmware, restore BWRY from your backup (the display factory image is not published; buyers get a restore image for
+  their unit on request via e-mail): [docs/sprzet/programowanie.md](docs/sprzet/programowanie.md) (English
   summary at its end). OTA accepts only BWRY-signed images.
 - **Support:** GitHub Issues. **Licences:** integration/component GPL-3.0-or-later; docs CC BY-NC-SA 4.0; display
   firmware binaries PolyForm Noncommercial 1.0.0 **with a purchaser exception**: a device bought from KozdronLAB may
